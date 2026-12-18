@@ -5,7 +5,7 @@
 // (na GitHub Pages wszystkie projekty użytkownika mają wspólną domenę).
 const CACHE_PREFIX = 'password-generator-';
 // Wersję trzeba podnieść przy każdej zmianie plików aplikacji.
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 
 // Ścieżki są względne wobec położenia sw.js.
 const APP_FILES = [
