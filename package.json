@@ -1,0 +1,13 @@
+{
+  "name": "generator-bezpiecznych-hasel",
+  "version": "1.0.0",
+  "description": "PWA generująca losowe hasła w przeglądarce, działająca offline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

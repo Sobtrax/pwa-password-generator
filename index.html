@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <!-- CSP: tylko zasoby z tej samej domeny, bez wtyczek i bez wysyłania formularzy. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generator losowych haseł działający w przeglądarce, także offline.">
+  <meta name="theme-color" content="#1f4e8c">
+  <title>Generator bezpiecznych haseł</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Generator bezpiecznych haseł</h1>
+    <p>Hasło powstaje na Twoim urządzeniu. Aplikacja nie wysyła go ani nie zapisuje.</p>
+  </header>
+
+  <main class="page">
+    <div id="update-banner" class="update-banner" role="status" hidden>
+      <p>Dostępna nowa wersja</p>
+      <button type="button" id="update-button" class="button button-secondary">Odśwież</button>
+    </div>
+
+    <section class="card" aria-labelledby="password-label">
+      <label id="password-label" for="password" class="card-title">Twoje hasło</label>
+      <output id="password" class="password"></output>
+
+      <p id="form-error" class="error" role="alert"></p>
+
+      <div class="actions">
+        <button type="submit" form="settings" id="generate-button" class="button">Generuj</button>
+        <button type="button" id="copy-button" class="button button-secondary" disabled>Kopiuj</button>
+      </div>
+      <p id="copy-status" class="copy-status" role="status"></p>
+
+      <div class="strength">
+        <label for="strength-meter">Szacowana siła hasła</label>
+        <meter id="strength-meter" min="0" max="128" low="50" high="75" optimum="128" value="0"></meter>
+        <p id="strength-text" class="strength-text"></p>
+      </div>
+    </section>
+
+    <!-- Brak atrybutu action: formularz nigdy niczego nie wysyła,
+         a zdarzenie submit obsługuje JavaScript. -->
+    <form id="settings" class="card settings">
+      <h2 class="card-title">Ustawienia</h2>
+
+      <fieldset>
+        <legend>Długość</legend>
+        <div class="length-row">
+          <label for="length">Liczba znaków</label>
+          <output id="length-value" for="length" class="length-value">20</output>
+        </div>
+        <input type="range" id="length" name="length" min="8" max="64" step="1" value="20">
+      </fieldset>
+
+      <fieldset>
+        <legend>Rodzaje znaków</legend>
+        <div class="checkbox">
+          <input type="checkbox" id="lowercase" name="lowercase" checked>
+          <label for="lowercase">Małe litery (a–z)</label>
+        </div>
+        <div class="checkbox">
+          <input type="checkbox" id="uppercase" name="uppercase" checked>
+          <label for="uppercase">Wielkie litery (A–Z)</label>
+        </div>
+        <div class="checkbox">
+          <input type="checkbox" id="digits" name="digits" checked>
+          <label for="digits">Cyfry (0–9)</label>
+        </div>
+        <div class="checkbox">
+          <input type="checkbox" id="symbols" name="symbols" checked>
+          <label for="symbols">Symbole</label>
+        </div>
+        <div class="text-field">
+          <label for="custom-symbols">Własne symbole</label>
+          <input type="text" id="custom-symbols" name="customSymbols"
+                 value="!@#$%^&amp;*_+=?.:;~-"
+                 placeholder="np. !@#$%"
+                 title="Od 1 do 20 znaków spośród: ! @ # $ % ^ &amp; * _ + = ? . : ; ~ -"
+                 maxlength="20"
+                 pattern="[!@#$%^&amp;*_+=?.:;~\-]{1,20}"
+                 required
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 aria-describedby="custom-symbols-hint">
+          <p id="custom-symbols-hint" class="hint">Dozwolone: ! @ # $ % ^ &amp; * _ + = ? . : ; ~ -</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dodatkowe opcje</legend>
+        <div class="checkbox">
+          <input type="checkbox" id="exclude-similar" name="excludeSimilar" aria-describedby="exclude-similar-hint">
+          <label for="exclude-similar">Pomijaj podobne znaki</label>
+        </div>
+        <p id="exclude-similar-hint" class="hint">Usuwa znaki I l 1 O 0 o, które łatwo pomylić przy przepisywaniu.</p>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>

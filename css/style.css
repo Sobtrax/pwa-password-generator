@@ -1,0 +1,319 @@
+/* Projekt mobile first: style bazowe są dla wąskiego ekranu (od 320 px),
+   a media query na końcu tylko poszerza odstępy na większych ekranach. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Kontrast tekstu do tła sprawdzony względem WCAG AA (co najmniej 4.5:1). */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1a1d21;
+  --muted: #4a5360;
+  --border: #6b7480;
+  --primary: #1f4e8c;
+  --on-primary: #ffffff;
+  --error: #b3261e;
+  --focus: #1f4e8c;
+  --password-bg: #eef2f8;
+
+  --radius: 0.5rem;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121417;
+    --surface: #1d2026;
+    --text: #e8eaed;
+    --muted: #b4bac3;
+    --border: #8b939e;
+    --primary: #8ab4f8;
+    --on-primary: #0b1d3a;
+    --error: #f2b8b5;
+    --focus: #8ab4f8;
+    --password-bg: #262a31;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Wspólny styl fokusu dla wszystkich elementów obsługiwanych klawiaturą. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-header,
+.page {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.page-header {
+  padding-top: 1.25rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.page-header p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.page {
+  padding-bottom: 2rem;
+}
+
+.card {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card-title {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.password {
+  display: block;
+  min-height: 3.5rem;
+  padding: 0.75rem;
+  background: var(--password-bg);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  /* Hasło nie ma spacji, więc bez tego długie hasło rozpychałoby stronę. */
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  /* Jedno dotknięcie lub kliknięcie zaznacza całe hasło do ręcznego kopiowania. */
+  user-select: all;
+}
+
+.error {
+  margin: 0.5rem 0 0;
+  color: var(--error);
+  font-weight: 600;
+}
+
+.error:empty,
+.copy-status:empty {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.button {
+  flex: 1 1 8rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--primary);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.copy-status {
+  margin: 0.5rem 0 0;
+}
+
+.strength {
+  margin-top: 1rem;
+}
+
+.strength label {
+  display: block;
+  color: var(--muted);
+}
+
+.strength meter {
+  display: block;
+  width: 100%;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+
+.strength-text {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+fieldset {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+fieldset:last-child {
+  margin-bottom: 0;
+}
+
+legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+input[type="range"],
+input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+.length-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.length-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+}
+
+/* Cały wiersz pola wyboru ma co najmniej 44 px wysokości, żeby łatwo go trafić palcem. */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+}
+
+.checkbox input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex: none;
+}
+
+.checkbox label {
+  flex: 1;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+.text-field {
+  margin-top: 0.5rem;
+}
+
+.text-field label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.text-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.text-field input:disabled {
+  opacity: 0.6;
+}
+
+.text-field input[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Bez tej reguły display: flex nadpisałby atrybut hidden. */
+.update-banner[hidden] {
+  display: none;
+}
+
+.update-banner p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.update-banner .button {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 40rem) {
+  .page-header {
+    padding-top: 2rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.875rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+}
